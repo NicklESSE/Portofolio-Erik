@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nizam Portfolio's</title>
+  <!-- Pixel-gaming font for intro title -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    /* === BODY DEFAULT GAMING NEON === */
+    body{
+      background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+      background-size:400% 400%;
+      animation:bgMove 12s ease infinite;
+      color:#e0e0e0;overflow-x:hidden;position:relative;
+      transition:background 0.6s ease,color 0.6s ease;
+    }
+    @keyframes bgMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    /* Light/Dark */
+    body.light{background:linear-gradient(#ffffff,#f2f2f2);color:#222;}
+    body.dark{background:#000;color:#f8f8f8;}
+    /* Pastel Romantic Mode */
+    body.pastel{
+      background:linear-gradient(135deg,#ffdde1,#ffc8dd,#ffd6e0);
+      color:#4b2c3f;
+    }
+    body.pastel h1,body.pastel h2,body.pastel h3{
+      color:#ff4d6d;text-shadow:2px 2px 8px rgba(255,100,150,0.5);
+    }
+    /* === Efek Jatuh === */
+    .falling{
+      position:fixed;top:-50px;width:30px;height:30px;
+      background-size:contain;background-repeat:no-repeat;
+      animation:fall linear infinite;z-index:50;opacity:0.85;
+      pointer-events:none;
+    }
+    @keyframes fall{
+      0%{transform:translateY(-50px) rotate(0deg);}
+      100%{transform:translateY(110vh) rotate(360deg);}
+    }
+    /* Efek Neon Partikel */
+    .neon-drop{
+      position:fixed;top:-20px;width:12px;height:12px;
+      border-radius:50%;
+      box-shadow:0 0 12px #00fff7,0 0 24px #ff00ff;
+      animation:fall linear infinite;z-index:40;opacity:0.8;pointer-events:none;
+    }
+    /* HEADER */
+    header{
+      padding:1rem;background:rgba(10,10,30,0.7);
+      display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;
+      border-bottom:3px solid rgba(0,255,255,0.4);
+      box-shadow:0 0 20px #00fff7;backdrop-filter:blur(10px);
+      position:relative;z-index:5;transition:all 0.5s ease;
+    }
+    body.pastel header{
+      background:rgba(255,192,203,0.8);
+      border-bottom:4px solid #fff;
+      box-shadow:0 4px 20px rgba(255,0,120,0.3);
+    }
+    /* BUTTON */
+    .menu-btn,.music-btn,.next-btn,.prev-btn,.toggle-btn{
+      background:#ff4d6d;border:2px solid #fff;padding:10px 22px;border-radius:30px;
+      font-size:1rem;cursor:pointer;color:#fff;font-weight:bold;
+      transition:all 0.3s ease;box-shadow:0 0 12px rgba(255,77,109,0.8);
+    }
+    .menu-btn:hover,.music-btn:hover,.next-btn:hover,.prev-btn:hover,.toggle-btn:hover{
+      background:#ff6f91;transform:scale(1.08);
+    }
+    /* SECTION & CARD */
+    section{padding:2.5rem;max-width:1200px;margin:auto;text-align:center;}
+    section h2{font-size:2.2rem;margin-bottom:1.5rem;}
+    .content{
+      display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;
+    }
+    .card{
+      flex:1 1 300px;max-width:350px;background:rgba(20,20,40,0.8);
+      border-radius:1.2rem;padding:1.4rem;text-align:center;
+      box-shadow:0 0 22px rgba(0,255,255,0.3);
+      backdrop-filter:blur(6px);border:1px solid rgba(0,255,255,0.4);
+      transition:transform 0.4s ease;
+    }
+    .card:hover{transform:scale(1.05);}
+    .card img{
+      width:100%;max-height:270px;object-fit:cover;
+      border-radius:1rem;margin-bottom:1rem;
+    }
+    .card h3{font-size:1.6rem;margin-bottom:0.5rem;}
+    .card p{font-size:1.15rem;line-height:1.6;}
+    body.pastel .card{
+      background:rgba(255,255,255,0.9);
+      box-shadow:0 8px 20px rgba(255,0,120,0.3);
+    }
+    /* =======================================================
+       INTRO MODERN-GAMING — "Nizam,S" Platformer Jump Theme
+       ======================================================= */
+    #introOverlay{
+      position:fixed;inset:0;z-index:9999;pointer-events:none;
+      display:flex;align-items:flex-end;justify-content:center;
+      background:linear-gradient(#0a0a0a 0%, #0a0a12 40%, #0c1130 100%);
+      overflow:hidden;
+    }
+    /* Sky scanlines for subtle retro look */
+    #introOverlay::before{
+      content:"";
+      position:absolute;inset:0;
+      background:repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.03),
+        rgba(255,255,255,0.03) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      mix-blend-mode:screen;opacity:0.4;
+    }
+    .intro-stage{
+      position:relative;width:100%;max-width:1100px;height:70vh;
+      margin-bottom:8vh;
+    }
+    /* Ground */
+    .ground{
+      position:absolute;left:50%;transform:translateX(-50%);
+      bottom:0;width:100%;height:80px;
+      background:repeating-linear-gradient(
+        -45deg,
+        #2c2c2c 0 12px,
+        #1f1f1f 12px 24px
+      );
+      box-shadow:0 -6px 0 #00ffee inset, 0 0 40px rgba(0,255,255,0.25);
+      border-top:3px solid rgba(0,255,255,0.6);
+    }
+    /* Blocks row */
+    .blocks{position:absolute;bottom:180px;left:50%;transform:translateX(-50%);display:flex;gap:30px;}
+    .block,.qblock{
+      width:70px;height:70px;border-radius:6px;position:relative;
+      background:#5c3300;
+      box-shadow:0 6px 0 #3b2200 inset, 0 0 18px rgba(0,0,0,0.5);
+      border:3px solid #2a1600;
+    }
+    .qblock{
+      background:#c97e00;
+      box-shadow:0 6px 0 #8b5200 inset, 0 0 22px rgba(255,190,0,0.4);
+    }
+    .qblock::after{
+      content:"?";position:absolute;inset:0;display:grid;place-items:center;
+      font-family:'Press Start 2P', monospace;font-size:28px;color:#2a1600;
+      text-shadow:0 2px 0 #ffd26a, 0 0 10px #ffe8a3;
+    }
+    /* Coin */
+    .coin{
+      position:absolute;width:36px;height:36px;left:50%;transform:translateX(-50%);
+      bottom:230px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, #fff9c4 0 10%, #ffd54f 35%, #ffb300 70%, #ff8f00 100%);
+      box-shadow:0 0 20px rgba(255,215,0,0.7);
+      opacity:0;scale:0.6;
+    }
+    @keyframes coinPop{
+      0%{opacity:0;transform:translate(-50%, 20px);scale:0.6;}
+      30%{opacity:1;transform:translate(-50%, -40px);scale:1;}
+      60%{transform:translate(-50%, 0px);scale:1;}
+      100%{opacity:0;transform:translate(-50%, 50px);scale:0.8;}
+    }
+    /* Runner (plumber-like, but generic) */
+    .runner{
+      position:absolute;bottom:80px;left:calc(50% - 150px);
+      width:58px;height:58px;
+      background:linear-gradient(#ff4141 0 35%, #1a8cff 35% 60%, #2b2b2b 60%);
+      border:3px solid #0c0c0c;border-radius:10px;
+      box-shadow:0 0 18px rgba(0,255,255,0.35);
+      transform-origin:50% 100%;
+    }
+    /* Cap */
+    .runner::before{
+      content:"";position:absolute;top:-18px;left:8px;width:42px;height:20px;border-radius:12px 12px 4px 4px;
+      background:#ff2323;border:3px solid #0c0c0c;
+    }
+    /* Eyes */
+    .runner::after{
+      content:"";position:absolute;top:18px;left:16px;width:8px;height:8px;border-radius:50%;background:#0c0c0c;
+      box-shadow:18px 0 0 #0c0c0c;
+    }
+    @keyframes jumpArc{
+      0%{transform:translateX(0) translateY(0) rotate(0deg);}
+      25%{transform:translateX(80px) translateY(-90px) rotate(-6deg);}
+      50%{transform:translateX(160px) translateY(0) rotate(0deg);}
+      75%{transform:translateX(240px) translateY(-70px) rotate(6deg);}
+      100%{transform:translateX(320px) translateY(0) rotate(0deg);}
+    }
+    .runner.jump{animation:jumpArc 1.2s cubic-bezier(.2,.85,.35,1) forwards;}
+    /* Title */
+    .intro-title{
+      position:absolute;top:10%;left:50%;transform:translateX(-50%);text-align:center;
+      font-family:'Press Start 2P', monospace;
+      color:#00ffee;letter-spacing:4px;font-size: clamp(24px, 5vw, 48px);
+      text-shadow:0 0 12px #00ffee, 0 0 32px #00b3ff, 0 0 64px #0077ff;
+      opacity:0;filter:blur(6px);
+    }
+    @keyframes titleReveal{
+      0%{opacity:0;filter:blur(6px);transform:translateX(-50%) scale(0.9);}
+      60%{opacity:1;filter:blur(0);transform:translateX(-50%) scale(1.02);}
+      100%{opacity:1;filter:blur(0);transform:translateX(-50%) scale(1);}
+    }
+    /* Fade out overlay */
+    .intro-fadeout{
+      animation:introOut .8s ease forwards;
+    }
+    @keyframes introOut{
+      to{opacity:0;visibility:hidden;}
+    }
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .runner.jump{animation:none;}
+      .coin{animation:none;}
+    }
+  </style>
+</head>
+<body>
+  <!-- ===================== INTRO OVERLAY ===================== -->
+  <div id="introOverlay" aria-hidden="true">
+    <div class="intro-stage">
+      <div class="intro-title" id="introTitle">Nizam,S</div>
+      <div class="blocks">
+        <div class="block"></div>
+        <div class="qblock" id="qblock"></div>
+        <div class="block"></div>
+      </div>
+      <div class="coin" id="coin"></div>
+      <div class="runner" id="runner"></div>
+      <div class="ground"></div>
+    </div>
+    <!-- AUDIO (bebas ganti url) -->
+    <audio id="sfxStart" preload="auto" src="https://files.catbox.moe/3v6jql.mp3"></audio> <!-- startup whoosh -->
+    <audio id="sfxJump"  preload="auto" src="https://files.catbox.moe/4e9m0z.mp3"></audio> <!-- kecil, jump -->
+    <audio id="sfxCoin"  preload="auto" src="https://files.catbox.moe/1yq8dr.mp3"></audio> <!-- coin -->
+  </div>
+  <!-- =================== END INTRO OVERLAY =================== -->
+  <!-- HEADER -->
+  <header>
+    <h1>🕷 Zhang Xia (张霞) 🎮</h1>
+    <button class="menu-btn" onclick="window.location.href='payment.html'">💳 Payment</button>
+    <button class="menu-btn" onclick="window.location.href='sekola.html'">🏫 Sekolah</button>
+    <button class="menu-btn" onclick="window.location.href='mygirl.html'">💖 MyGirlFriend</button>
+    <button class="menu-btn" onclick="window.location.href='ai.html'">🤖 AI</button>
+    <button class="menu-btn" onclick="window.location.href='ddos.html'">💥 DDOS</button>
+    <button class="prev-btn" id="prevBtn">⏮ Prev</button>
+    <button class="music-btn" id="musicBtn">🎵 Play</button>
+    <button class="next-btn" id="nextBtn">⏭ Next</button>
+    <button class="toggle-btn" id="gamingToggle">🎮 Neon Mode</button>
+    <button class="toggle-btn" id="lightDarkToggle">🌙 Dark Mode</button>
+    <audio id="bgMusic" loop></audio>
+  </header>
+  <!-- ABOUT -->
+  <section>
+    <h2>About Me</h2>
+    <div class="content">
+      <div class="card">
+        <img src="https://files.catbox.moe/0hkdo9.jpg" />
+        <h3>Olaa, I’m Nizam 💥</h3>
+        <p>Olaa, my name is Nizam, I'm 14 years old and in 9th grade. Passionate in technology & design. 🥨</p>
+      </div>
+    </div>
+  </section>
+  <!-- PROJECTS -->
+  <section>
+    <h2>My Projects</h2>
+    <div class="content">
+      <div class="card">
+        <img src="https://files.catbox.moe/ffadzs.jpg" />
+        <h3>Money & Family 💰</h3>
+        <p>Aku ingin sukses supaya bisa membahagiakan orang tua. 🥨❤️</p>
+      </div>
+      <div class="card">
+        <img src="https://files.catbox.moe/qehydg.jpg" />
+        <h3>Mobile App Design</h3>
+        <p>Aplikasi mobile ringan dengan desain modern💥🥨.</p>
+      </div>
+    </div>
+  </section>
+  <!-- SKILLS -->
+  <section>
+    <h2>My Skills</h2>
+    <div class="content">
+      <div class="card">
+        <img src="https://files.catbox.moe/1ipq20.jpg" />
+        <h3>Frontend</h3>
+        <p>HTML, CSS, JavaScript</p>
+      </div>
+      <div class="card">
+        <img src="https://files.catbox.moe/ptvpiq.jpg" />
+        <h3>DDoS</h3>
+        <p>Simulasi serangan jaringan (edukasi keamanan website)</p>
+      </div>
+    </div>
+  </section>
+  <!-- PRODUCTS -->
+  <section>
+    <h2>My Products</h2>
+    <div class="content">
+      <div class="card">
+        <img src="https://files.catbox.moe/en7bbt.jpg" />
+        <h3>Membuat Website</h3>
+        <p>Template website modern dengan desain minimalis.</p>
+      </div>
+      <div class="card">
+        <img src="https://files.catbox.moe/zmeicd.jpg" />
+        <h3>Bug WA</h3>
+        <p>Mengirimkan bug WA untuk testing keamanan aplikasi.</p>
+      </div>
+    </div>
+  </section>
+  <script>
+    /* ===================== INTRO TIMELINE ===================== */
+    (function introPlatformer(){
+      const overlay = document.getElementById('introOverlay');
+      if(!overlay) return;
+      const runner = document.getElementById('runner');
+      const coin   = document.getElementById('coin');
+      const qblock = document.getElementById('qblock');
+      const title  = document.getElementById('introTitle');
+      const sfxStart = document.getElementById('sfxStart');
+      const sfxJump  = document.getElementById('sfxJump');
+      const sfxCoin  = document.getElementById('sfxCoin');
+      // Try to play audio safely (autoplay might need user gesture on some browsers)
+      function safePlay(a){
+        if(!a) return;
+        const p = a.play();
+        if(p && typeof p.catch === 'function'){ p.catch(()=>{}); }
+      }
+      // Start SFX + show title quickly
+      setTimeout(()=>{ safePlay(sfxStart); title.style.animation = 'titleReveal .9s ease forwards'; }, 100);
+      // Runner jumps (1) toward ? block
+      setTimeout(()=>{
+        runner.classList.add('jump');
+        safePlay(sfxJump);
+      }, 450);
+      // Pop coin from ? block on mid-jump
+      setTimeout(()=>{
+        qblock.style.transform = 'translateY(-8px)';
+        coin.style.animation = 'coinPop .7s ease-out forwards';
+        safePlay(sfxCoin);
+        setTimeout(()=> qblock.style.transform = 'translateY(0)', 120);
+      }, 880);
+      // Fade out overlay to reveal site
+      setTimeout(()=>{
+        overlay.classList.add('intro-fadeout');
+      }, 2100);
+      // Remove overlay
+      setTimeout(()=>{
+        overlay.remove();
+      }, 2900);
+    })();
+    /* === Musik BG === */
+    const playlist = [
+      "https://files.catbox.moe/3v5uzj.mp3",
+      "https://files.catbox.moe/sduhb3.mp3",
+      "https://files.catbox.moe/iv4v2l.mp3",
+      "https://files.catbox.moe/o16dwo.m4a",
+      "https://files.catbox.moe/hprkl5.mp3"
+    ];
+    let currentTrack = 0;
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let isPlaying = false;
+    function loadTrack(i){music.src=playlist[i];if(isPlaying) music.play();}
+    loadTrack(currentTrack);
+    musicBtn.addEventListener('click',()=>{if(!isPlaying){music.play();musicBtn.innerText="🎵 Stop";isPlaying=true;}else{music.pause();musicBtn.innerText="🎵 Play";isPlaying=false;}});
+    document.getElementById('nextBtn').onclick=()=>{currentTrack=(currentTrack+1)%playlist.length;loadTrack(currentTrack);};
+    document.getElementById('prevBtn').onclick=()=>{currentTrack=(currentTrack-1+playlist.length)%playlist.length;loadTrack(currentTrack);};
+    /* === Efek Jatuh === */
+    const loveIcons=["https://cdn-icons-png.flaticon.com/512/833/833472.png","https://cdn-icons-png.flaticon.com/512/1752/1752892.png","https://cdn-icons-png.flaticon.com/512/1752/1752888.png"];
+    let fallInterval;
+    function spawnPastel(){
+      clearInterval(fallInterval);
+      fallInterval=setInterval(()=>{
+        let f=document.createElement('div');
+        f.className='falling';
+        f.style.left=Math.random()*100+'vw';
+        f.style.animationDuration=(4+Math.random()*6)+'s';
+        f.style.backgroundImage=`url(${loveIcons[Math.floor(Math.random()*loveIcons.length)]})`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),10000);
+      },400);
+    }
+    function spawnNeon(){
+      clearInterval(fallInterval);
+      fallInterval=setInterval(()=>{
+        let n=document.createElement('div');
+        n.className='neon-drop';
+        n.style.left=Math.random()*100+'vw';
+        n.style.backgroundColor=['#0ff','#f0f','#0f0'][Math.floor(Math.random()*3)];
+        n.style.animationDuration=(3+Math.random()*5)+'s';
+        document.body.appendChild(n);
+        setTimeout(()=>n.remove(),8000);
+      },300);
+    }
+    function clearFalling(){clearInterval(fallInterval);document.querySelectorAll('.falling,.neon-drop').forEach(e=>e.remove());}
+    /* === Toggle Pastel/Neon === */
+    const gamingToggle=document.getElementById('gamingToggle');
+    let isPastel=false;
+    gamingToggle.addEventListener('click',()=>{
+      isPastel=!isPastel;
+      if(isPastel){
+        document.body.classList.add('pastel');
+        gamingToggle.textContent="💖 Pastel Mode";
+        clearFalling();spawnPastel();
+      }else{
+        document.body.classList.remove('pastel');
+        gamingToggle.textContent="🎮 Neon Mode";
+        clearFalling();spawnNeon();
+      }
+    });
+    /* === Default Neon Efek === */
+    spawnNeon();
+    /* === Light/Dark === */
+    const lightDarkToggle=document.getElementById('lightDarkToggle');
+    let isLight=false;
+    lightDarkToggle.addEventListener('click',()=>{
+      isLight=!isLight;
+      if(isLight){
+        document.body.classList.remove('dark');
+        document.body.classList.add('light');
+        lightDarkToggle.textContent="☀️ Light Mode";
+      }else{
+        document.body.classList.remove('light');
+        document.body.classList.add('dark');
+        lightDarkToggle.textContent="🌙 Dark Mode";
+      }
+    });
+  </script>
+</body>
+</html>
